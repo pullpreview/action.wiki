@@ -1,12 +1,12 @@
-This page presents the recommended setup, in ascending order of complexity:
+This page presents the recommended setup, in ascending order of complexity. Steps 1 & 2 are the most important.
 
-## Dedicated AWS IAM User
+## 1. Dedicated AWS IAM User
 
 Make sure you don't reuse your own AWS credentials for PullPreview. You should create a dedicated IAM user (e.g. `pullpreview`) with programmatic access only.
 
 If you cannot create a new user, then at least make sure to create a secondary key and use that. This way you can disable it easily should anything happen.
 
-## Restricted AWS IAM Policy
+## 2. Restricted AWS IAM Policy
 
 The next step would be to assign a more restricted IAM Policy to the IAM User. PullPreview only requires access to Lightsail resources, therefore the recommended IAM Policy to assign to the User would be the following:
 
@@ -27,7 +27,7 @@ The next step would be to assign a more restricted IAM Policy to the IAM User. P
 
 When this is done, make sure to remove any other IAM Policy associated with the IAM User.
 
-## Isolated AWS Account
+## 3. Isolated AWS Account
 
 For security and billing reasons, you may also want to create an AWS sub-account dedicated to your review environments. Sub-accounts can be accessed from your primary account by switching roles, and billing charges can be shown per-account in the consolidated billing, which is pretty convenient.
 

@@ -2,15 +2,17 @@
 
 Make sure your application has a valid Docker Compose file that can boot a complete environment. All versions are supported. By default it assumes a compose file in the root of your repository, named `docker-compose.yml`.
 
-If your Compose file requires additional files to boot, which are not committed to your Git repository (e.g. `.env` file with secrets), then you can very easily handle this case by running a script before PullPreview is triggered, and/or committing another Compose file to be used with PullPreview (see <https://docs.docker.com/compose/extends/>). The [[Example Workflows]] section has examples for this scenario and others.
+Note: If your Compose file requires additional files to boot, which are not committed to your Git repository (e.g. a `.env` file with secrets), then you can very easily handle this case by creating that file before PullPreview is triggered, and/or committing another Compose file to be used exclusively with PullPreview (cf. [official documentation](https://docs.docker.com/compose/extends/)). The [[Example Workflows]] section has examples for this scenario and others.
 
 ## 1. Create the label
 
-That step is simple: Create the `pullpreview` label in your repository, and assign whatever color you like.
+That step is simple: create the `pullpreview` label in your repository (use whatever color you like).
 
 ## 2. Setup the AWS credentials in your repository
 
-Get the required `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` secrets from your AWS account, and add them to your repository settings on GitHub, under the *Secrets* section. You can name the secrets as you please, just make sure to use the same name in the workflow file that you'll create in the next step.
+PullPreview launches your environments on AWS Lightsail servers. Therefore you need to get the required `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` secrets that will allow access to create those resources in your AWS account.
+
+Once you have the credentials, add them to your repository Settings on GitHub, under the *Secrets* section. You can name the secrets as you please, just make sure to use the same name in the workflow file that you'll create in the next step.
 
 The simplest way to get started is to create an IAM user with full admin privileges (use the existing AWS managed policy for that), although we recommend you have a look at [[Advanced AWS Configuration]] for how to create a user with a more restricted policy.
 

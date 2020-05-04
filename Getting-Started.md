@@ -18,9 +18,9 @@ The simplest way to get started is to create an IAM user with full admin privile
 
 ## 3. Setup the PullPreview workflow
 
-For PullPreview to be triggered by GitHub, you need to add it as a workflow into your repository, under the path `.github/workflows/pullpreview.yml`.
+For PullPreview to be triggered by GitHub, you need to add it as a workflow into your repository, under the path `.github/workflows/pullpreview.yml`. Once created, do not forget to commit and push your changes to your repository.
 
-Here is an example that allows SSH access for two users into the preview environments, as well as marking the master branch as always on:
+Here is an example that enables PullPreview and specifies that GitHub users `crohr` and `other-github-user` will have SSH access into the preview environments:
 
 ```yaml
 # .github/workflows/pullpreview.yml
@@ -40,7 +40,6 @@ jobs:
     - uses: pullpreview/action@v3
       with:
         admins: crohr,other-github-user
-        always_on: master
       env:
         AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
         AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"

@@ -6,7 +6,7 @@ Read for more info:
 * [[Recommended AWS Configuration]]
 * [[Workflow Examples]]
 
-PullPreview is fully open-source, however a license is required if used in a for-profit organization.
+PullPreview is fully open-source, however a license is required if used on repositories belonging to a for-profit organization.
 
 &rarr; [Purchase License](https://pullpreview.com)
 

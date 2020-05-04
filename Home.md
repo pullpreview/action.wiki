@@ -4,7 +4,7 @@ Read for more info:
 
 * [[Getting Started]]
 * [[Advanced AWS Configuration]]
-* [[Example Workflows]]
+* [[Workflow Examples]]
 
 [Purchase License](https://pullpreview.com)
 

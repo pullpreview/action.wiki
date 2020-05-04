@@ -7,3 +7,5 @@ Read for more info:
 * [[Example Workflows]]
 
 [Purchase License](https://pullpreview.com)
+
+Next: [[Getting Started]]

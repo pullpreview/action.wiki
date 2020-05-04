@@ -5,6 +5,7 @@ Read for more info:
 * [[Getting Started]]
 * [[Recommended AWS Configuration]]
 * [[Workflow Examples]]
+* [[FAQ]]
 
 PullPreview is fully open-source, however a license is required if used on repositories belonging to a for-profit organization ([more details](https://pullpreview.com)).
 

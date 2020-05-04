@@ -3,7 +3,7 @@ PullPreview is a GitHub Action that starts live environments for your pull reque
 Read for more info:
 
 * [[Getting Started]]
-* [[Inputs / Outputs]]
+* [[Inputs]] / [[Outputs]]
 * [[Recommended AWS Configuration]]
 * [[Workflow Examples]]
 * [[FAQ]]

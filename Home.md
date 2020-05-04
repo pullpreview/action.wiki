@@ -8,6 +8,6 @@ Read for more info:
 
 PullPreview is fully open-source, however a license is required if used in a for-profit organization.
 
-[Purchase License](https://pullpreview.com)
+&rarr; [Purchase License](https://pullpreview.com)
 
 Next: [[Getting Started]]

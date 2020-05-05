@@ -31,4 +31,6 @@ When this is done, make sure to remove any other IAM Policy associated with the 
 
 For security and billing reasons, you may also want to create an AWS sub-account dedicated to your review environments. Sub-accounts can be accessed from your primary account by switching roles, and billing charges can be shown per-account in the consolidated billing, which is pretty convenient.
 
+If you are using an AWS sub-account, then you will need to create the IAM User and Policy in that account.
+
 &rarr; [Procedure to create AWS sub-accounts](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html)

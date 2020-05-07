@@ -5,6 +5,7 @@ Read for more info:
 * [[Getting Started]]
 * [[Inputs]] / [[Outputs]]
 * [[Recommended AWS Configuration]]
+* [[Seed Data]]
 * [[Workflow Examples]]
 * [[FAQ]]
 

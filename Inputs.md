@@ -11,6 +11,8 @@ Defaults to none.
 * `compose_files`: Compose files to use when running docker-compose up,
   comma-separated. Defaults to `docker-compose.yml`.
 
+* `dns`: Which DNS suffix to use. Defaults to `my.pullpreview.com`.
+
 * `instance_type`: Instance type to use. Defaults to `small_2_0` (1CPU, 2GB
   RAM, 10$/month)
 

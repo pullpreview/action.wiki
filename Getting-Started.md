@@ -2,8 +2,6 @@
 
 Make sure your application has a valid Docker Compose file that can boot a complete environment. All versions are supported. By default it assumes a compose file in the root of your repository, named `docker-compose.yml`.
 
-Note: If your Compose file requires additional files to boot, which are not committed to your Git repository (e.g. a `.env` file with secrets), then you can very easily handle this case by creating that file before PullPreview is triggered, and/or committing another Compose file to be used exclusively with PullPreview (cf. [official documentation](https://docs.docker.com/compose/extends/)). The [[Workflow Examples]] section has examples for this scenario and others.
-
 ## 1. Create the label
 
 That step is simple: create the `pullpreview` label in your repository (use whatever color you like).

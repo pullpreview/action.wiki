@@ -67,3 +67,30 @@ jobs:
         AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
         AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
 ```
+
+## Workflow file with multiple Compose files
+
+Here we specify 2 compose files to be used, to take advantage of the Compose extension mechanism (cf. [official Docker documentation](https://docs.docker.com/compose/extends/)). The `docker-compose.staging.yml` file could contain additional environment variables or different port mappings for instance.
+
+```yaml
+# .github/workflows/pullpreview.yml
+name: PullPreview
+on:
+  push:
+  pull_request:
+    types: [labeled, unlabeled, closed]
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v2
+    - uses: pullpreview/action@v3
+      with:
+        compose_files: "docker-compose.yml,docker-compose.staging.yml"
+      env:
+        AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
+        AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+```

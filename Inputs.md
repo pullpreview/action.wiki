@@ -8,6 +8,8 @@ SSH access. We suggest you set at least one GitHub login (e.g. `crohr`).
   setting you can also request specific branches to always be deployed.
 Defaults to none.
 
+* `cidrs`: The IP address, or range of IP addresses in CIDR notation, that are allowed to connect to the instance. Comma-separated. Defaults to `0.0.0.0/0` (open to everyone).
+
 * `compose_files`: Compose files to use when running docker-compose up,
   comma-separated. Defaults to `docker-compose.yml`.
 

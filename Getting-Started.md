@@ -79,4 +79,6 @@ jobs:
 
 More examples can be found under [[Workflow Examples]].
 
+## 4. That's it!
+
 PullPreview is now ready to be used: open a PR, add the `pullpreview` label, and you're done.

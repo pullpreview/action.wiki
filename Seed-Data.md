@@ -109,3 +109,5 @@ services:
     depends_on:
       - db
 ```
+
+Note that starting with the `v4` pullpreview action, you have access to an [[environment variable|Environment variables]] named `PULLPREVIEW_FIRST_RUN`, which will be set to `true` on the first deployment run. This way, you can easily skip the seeding on the next runs.

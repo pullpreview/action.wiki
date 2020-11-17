@@ -5,8 +5,9 @@
 name: PullPreview
 on:
   push:
+    branches: [master]
   pull_request:
-    types: [labeled, unlabeled, closed]
+    types: [labeled, unlabeled, synchronize, closed, reopened]
 
 jobs:
   deploy:
@@ -15,7 +16,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v2
-    - uses: pullpreview/action@v3
+    - uses: pullpreview/action@v4
       with:
         # Those GitHub users will have SSH access to the servers
         admins: crohr,other-github-user
@@ -46,9 +47,8 @@ custom `.env` file for use in your docker-compose YAML file:
 # .github/workflows/pullpreview.yml
 name: PullPreview
 on:
-  push:
   pull_request:
-    types: [labeled, unlabeled, closed]
+    types: [labeled, unlabeled, synchronize, closed, reopened]
 
 jobs:
   deploy:
@@ -64,7 +64,7 @@ jobs:
       run: |
         echo "VALUE1=$SECRET1" >> .env
         echo "VALUE2=$SECRET2" >> .env
-    - uses: pullpreview/action@v3
+    - uses: pullpreview/action@v4
       env:
         AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
         AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
@@ -78,9 +78,8 @@ Here we specify 2 compose files to be used, to take advantage of the Compose ext
 # .github/workflows/pullpreview.yml
 name: PullPreview
 on:
-  push:
   pull_request:
-    types: [labeled, unlabeled, closed]
+    types: [labeled, unlabeled, synchronize, closed, reopened]
 
 jobs:
   deploy:
@@ -89,7 +88,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v2
-    - uses: pullpreview/action@v3
+    - uses: pullpreview/action@v4
       with:
         compose_files: "docker-compose.yml,docker-compose.staging.yml"
       env:

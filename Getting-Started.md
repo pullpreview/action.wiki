@@ -58,8 +58,9 @@ Here is an example that enables PullPreview and specifies that GitHub users `cro
 name: PullPreview
 on:
   push:
+    branches: [main]
   pull_request:
-    types: [labeled, unlabeled, closed]
+    types: [labeled, unlabeled, synchronize, closed, reopened]
 
 jobs:
   deploy:
@@ -68,7 +69,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v2
-    - uses: pullpreview/action@v3
+    - uses: pullpreview/action@v4
       with:
         admins: crohr,other-github-user
       env:

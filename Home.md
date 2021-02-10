@@ -5,7 +5,12 @@ Read for more info:
 * [[Getting Started]]
 * [[Inputs]] / [[Outputs]]
 * [[Recommended AWS Configuration]]
+
+Reference:
+
+* [[Server instances]]
 * [[Seed Data]]
+* [[SSL HTTPS Configuration]]
 * [[Workflow Examples]]
 * [[FAQ]]
 

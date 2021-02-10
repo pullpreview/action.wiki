@@ -2,6 +2,9 @@ Example using the Caddy reverse-proxy with automatic Let's Encrypt certificate g
 
 ```yaml
 version: '3.7'
+volumes:
+  caddy_data:
+
 networks:
   frontend:
     attachable: true

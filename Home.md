@@ -5,13 +5,13 @@ Read for more info:
 * [[Getting Started]]
 * [[Inputs]] / [[Outputs]]
 * [[Recommended AWS Configuration]]
+* [[Workflow Examples]]
 
 Reference:
 
 * [[Server instances]]
 * [[Seed Data]]
 * [[SSL HTTPS Configuration]]
-* [[Workflow Examples]]
 * [[FAQ]]
 
 PullPreview is fully open-source, however a license is required if used on repositories belonging to a for-profit organization ([more details](https://pullpreview.com)).

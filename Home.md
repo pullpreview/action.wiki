@@ -10,7 +10,8 @@ Read for more info:
 Reference:
 
 * [[Lifecycle of a PullPreview-enabled PR|Lifecycle]]
-* [[Server instances]]
+* [[Environment variables]]
+* [[Server instances]] available
 * [[Seed Data]]
 * [[SSL HTTPS Configuration]]
 * [[FAQ]]

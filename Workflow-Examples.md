@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v2
-    - uses: pullpreview/action@v4
+    - uses: pullpreview/action@v5
       with:
         # Those GitHub users will have SSH access to the servers
         admins: crohr,other-github-user
@@ -64,7 +64,7 @@ jobs:
       run: |
         echo "VALUE1=$SECRET1" >> .env
         echo "VALUE2=$SECRET2" >> .env
-    - uses: pullpreview/action@v4
+    - uses: pullpreview/action@v5
       env:
         AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
         AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
@@ -88,7 +88,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v2
-    - uses: pullpreview/action@v4
+    - uses: pullpreview/action@v5
       with:
         compose_files: "docker-compose.yml,docker-compose.staging.yml"
       env:

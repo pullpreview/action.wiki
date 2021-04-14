@@ -69,7 +69,7 @@ jobs:
     timeout-minutes: 30
     steps:
     - uses: actions/checkout@v2
-    - uses: pullpreview/action@v4
+    - uses: pullpreview/action@v5
       with:
         admins: crohr,other-github-user
       env:

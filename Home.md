@@ -6,6 +6,7 @@ Read for more info:
 * [[Inputs]] / [[Outputs]]
 * [[Recommended AWS Configuration]]
 * [[Workflow Examples]]
+* [[Private docker registries]]
 
 Reference:
 

@@ -22,3 +22,5 @@ Defaults to none.
 
 * `ports`: Ports to open for external access on the preview server (port 22 is
   always open). Comma-separated. Defaults to `80/tcp,443/tcp,1000-10000/tcp`.
+
+* `registries`: Names of private registries to authenticate against. E.g. `docker://${{ secrets.GHCR_PAT }}@ghcr.io`

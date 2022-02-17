@@ -15,6 +15,7 @@ Reference:
 * [[Server instances]] available
 * [[Seed Data]]
 * [[SSL HTTPS Configuration]]
+* [[Using a custom domain]]
 * [[FAQ]]
 
 PullPreview is fully open-source, however a license is required if used on repositories belonging to a for-profit organization ([more details](https://pullpreview.com)).

@@ -2,7 +2,7 @@
 
 Make sure your application has a valid Docker Compose file that can boot a complete environment. All versions are supported. By default it assumes a compose file in the root of your repository, named `docker-compose.yml`.
 
-If you don't have one and just want to test the action, you can use the self-contained example below that deploys a wordpress instance ([demo](http://34-229-63-26-gh-263088647-branch-master.my.pullpreview.com/), [repo](https://github.com/pullpreview/demo-wordpress)):
+If you don't have one and just want to test the action, you can use the self-contained example below that deploys a wordpress instance ([repo](https://github.com/pullpreview/demo-wordpress)) or see an example of a big Open-Source Rails app using pullpreview ([repo](https://github.com/opf/openproject/blob/dev/.github/workflows/pullpreview.yml)):
 
 ```yaml
 version: '3.3'

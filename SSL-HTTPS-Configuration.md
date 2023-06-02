@@ -3,7 +3,7 @@ Example using the Caddy reverse-proxy with automatic Let's Encrypt certificate g
 ```yaml
 # if you want to test locally, this requires Compose v2.17+
 services:
-  # easily set up SSL termination
+  # use Caddy for SSL termination
   proxy:
     image: caddy:2
     restart: unless-stopped

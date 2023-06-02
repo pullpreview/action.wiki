@@ -1,6 +1,7 @@
 Example using the Caddy reverse-proxy with automatic Let's Encrypt certificate generation:
 
 ```yaml
+# if you want to test locally, this requires Compose v2.17+
 services:
   # easily set up SSL termination
   proxy:

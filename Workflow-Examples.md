@@ -57,8 +57,8 @@ on:
   pull_request:
     types: [labeled, unlabeled, synchronize, closed, reopened]
 
-
 concurrency: ${{ github.ref }}
+
 jobs:
   deploy:
     name: Deploy
@@ -94,6 +94,8 @@ name: PullPreview
 on:
   pull_request:
     types: [labeled, unlabeled, synchronize, closed, reopened]
+
+concurrency: ${{ github.ref }}
 
 jobs:
   deploy:

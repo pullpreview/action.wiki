@@ -23,3 +23,4 @@
 ## Misc
 
 * [[FAQ]]
+* [[Troubleshooting]]

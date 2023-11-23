@@ -1,8 +1,7 @@
 The PullPreview workflow allows various options to be specified in the `with` section of the workflow:
 
 * `admins`: Logins of GitHub users that will have their SSH key installed on
-  the instance, comma-separated. Defaults to none, which means you won't have
-SSH access. We suggest you set at least one GitHub login (e.g. `crohr`).
+  the instance, comma-separated. Defaults to `"@collaborators/push"`, which means it will automatically allow access to collaborators of the repository who have push permissions. You can also pass a list of GitHub usernames (e.g. `"crohr,other-user"`).
 
 * `always_on`: By default PullPreview only deploys Pull Requests. With this
   setting you can also request specific branches to always be deployed.

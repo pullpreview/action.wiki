@@ -48,4 +48,4 @@ jobs:
           AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
 ```
 
-Note that you can also choose to deploy another repository using this feature (e.g. a backend accompanied of its frontend).
+Note that you can also choose to deploy another repository using this feature (e.g. an API backend accompanied by its SPA frontend).

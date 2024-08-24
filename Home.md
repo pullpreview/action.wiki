@@ -16,6 +16,7 @@ Reference:
 * [[Seed Data]]
 * [[SSL HTTPS Configuration]]
 * [[Using a custom domain]]
+* [[Running a script before deployment]]
 * [[Deploying multiple preview environments per pull request]]
 * [[FAQ]]
 

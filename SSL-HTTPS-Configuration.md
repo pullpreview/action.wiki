@@ -7,7 +7,7 @@ services:
   proxy:
     image: caddy:2
     restart: unless-stopped
-    command: "caddy reverse-proxy --from '${PULLPREVIEW_URL}' --to web:4567"
+    command: "caddy reverse-proxy --from '${PULLPREVIEW_PUBLIC_DNS}' --to web:4567"
     depends_on:
       - web
     ports:

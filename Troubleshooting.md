@@ -12,5 +12,5 @@ If need to debug further:
 ```
 ssh ec2-user@IP
 cd /app
-cat $(env /etc/pullpreview/env) docker-compose -f docker-compose.yml,docker-compose.preview.yml up
+env $(cat /etc/pullpreview/env) docker-compose -f docker-compose.yml,docker-compose.preview.yml up
 ```

@@ -100,7 +100,7 @@ services:
   ...
   seeder:
     image: postgres
-    command: pg_restore -h db -d DBNAME /dumps/latest-dump.gz
+    command: '[ "$PULLPREVIEW_FIRST_RUN" = "true" ] && pg_restore -h db -d DBNAME /dumps/latest-dump.gz'
     restart: on-failure
     volumes:
       - ./dumps:/dumps

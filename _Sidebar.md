@@ -15,6 +15,7 @@
 * [[SSL HTTPS Configuration]]
 * [[Seed Data]]
 * [[Private docker registries]]
+* [[Running a script before deployment]]
 
 ## Providers
 * [[Recommended AWS Configuration]]

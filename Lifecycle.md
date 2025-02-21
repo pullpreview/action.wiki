@@ -12,4 +12,4 @@ After the first deployment:
 * if you remove the `pullpreview` label, the instance will be destroyed. If you then relabel the PR, the instance will be recreated from scratch.
 * if you close the PR, the instance is automatically removed, and the `pullpreview` label is removed.
 * if you merge the PR, the instance is automatically removed, and the `pullpreview` label is removed.
-
+* if an instance is removed after the `ttl` is expired, the `pullpreview` label is removed.

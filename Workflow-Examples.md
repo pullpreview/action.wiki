@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - uses: pullpreview/action@v5
+      - uses: pullpreview/action@v6
         with:
           admins: "@collaborators/push"
           always_on: master
@@ -39,7 +39,7 @@ jobs:
 ## Automatic HTTPS with `proxy_tls`
 
 ```yaml
-- uses: pullpreview/action@v5
+- uses: pullpreview/action@v6
   with:
     app_path: .
     proxy_tls: web:8080
@@ -51,7 +51,7 @@ jobs:
 ## Private registry images (GHCR)
 
 ```yaml
-- uses: pullpreview/action@v5
+- uses: pullpreview/action@v6
   with:
     app_path: .
     registries: docker://${{ secrets.GHCR_PAT }}@ghcr.io
@@ -63,7 +63,7 @@ jobs:
 ## Multiple compose files
 
 ```yaml
-- uses: pullpreview/action@v5
+- uses: pullpreview/action@v6
   with:
     compose_files: docker-compose.yml,docker-compose.pullpreview.yml
   env:

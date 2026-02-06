@@ -5,7 +5,7 @@ You can configure pullpreview to auto-log into your private registries by using 
 For instance, if you want to use the [GitHub Docker Container registry](https://github.com/features/packages), you will need to pass the following registry URI:
 
 ```yaml
-  uses: pullpreview/action@v5
+  uses: pullpreview/action@v6
   with:
     registries: docker://${{ secrets.GHCR_PAT }}@ghcr.io
 ```

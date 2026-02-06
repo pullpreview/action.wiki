@@ -16,8 +16,8 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'push' || github.event.label.name == 'pullpreview-multi-env' || contains(github.event.pull_request.labels.*.name, 'pullpreview-multi-env')
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v2
-      - uses: pullpreview/action@v5
+      - uses: actions/checkout@v5
+      - uses: pullpreview/action@v6
         with:
           deployment_variant: env1
           label: pullpreview-multi-env
@@ -34,8 +34,8 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'push' || github.event.label.name == 'pullpreview-multi-env' || contains(github.event.pull_request.labels.*.name, 'pullpreview-multi-env')
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v2
-      - uses: pullpreview/action@v5
+      - uses: actions/checkout@v5
+      - uses: pullpreview/action@v6
         with:
           deployment_variant: env2
           label: pullpreview-multi-env

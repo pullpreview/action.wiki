@@ -8,7 +8,7 @@ Example:
 
 ```yaml
 - id: pullpreview
-  uses: pullpreview/action@v5
+  uses: pullpreview/action@v6
 
 - name: Print preview URL
   run: echo "Preview URL: ${{ steps.pullpreview.outputs.url }}"

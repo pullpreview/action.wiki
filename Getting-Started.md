@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - uses: pullpreview/action@v5
+      - uses: pullpreview/action@v6
         with:
           admins: "@collaborators/push"
           always_on: master

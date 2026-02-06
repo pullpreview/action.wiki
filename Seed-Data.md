@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v5
     - name: Fetch dump
       env:
         AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
@@ -85,7 +85,7 @@ jobs:
       run: |
         mkdir -p dumps/
         aws s3 cp s3://my-backup-bucket/latest-dump.gz > dumps/
-    - uses: pullpreview/action@v3
+    - uses: pullpreview/action@v6
       env:
         AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
         AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
@@ -110,4 +110,4 @@ services:
       - db
 ```
 
-Note that starting with the `v4` pullpreview action, you have access to an [[environment variable|Environment variables]] named `PULLPREVIEW_FIRST_RUN`, which will be set to `true` on the first deployment run. This way, you can easily skip the seeding on the next runs.
+`PULLPREVIEW_FIRST_RUN` is available in current PullPreview versions and is set to `true` on the first deployment run, making it easy to skip seeding on subsequent runs.

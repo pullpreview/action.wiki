@@ -4,8 +4,8 @@ When you add the `pullpreview` label to a PR:
 - If needed, PullPreview provisions a Lightsail instance.
 - App files are synced to the instance.
 - Compose is executed from the GitHub runner against the remote Docker engine via Docker context.
-- Commit status + deployment status are updated.
-- A PR status comment is created/updated (if `comment_pr: true`).
+- Commit status is updated.
+- A PR status comment is created/updated.
 - A GitHub job summary is written with links and connection details.
 
 After first deployment:

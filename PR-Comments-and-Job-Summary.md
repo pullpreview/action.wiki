@@ -2,7 +2,7 @@ PullPreview emits two reviewer-facing surfaces:
 
 ## 1. PR status comment
 
-When `comment_pr: true` (default), PullPreview maintains one marker-based comment per environment.
+PullPreview always maintains marker-based PR status comments per environment/job.
 
 States:
 
@@ -28,7 +28,6 @@ For successful deploys it includes:
 - repository / branch / commit
 - status
 - preview URL link
-- deployment activity link
 - workflow logs link
 - SSH username / IP / command
 

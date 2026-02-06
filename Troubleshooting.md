@@ -25,10 +25,3 @@ If private images fail to pull:
 
 - set `registries` input
 - ensure token has pull rights for that registry
-
-If environment cleanup logs show:
-
-- `403 Resource not accessible by integration` during environment delete
-
-then your token lacks permission for GitHub environment deletion in that context.
-Use a stronger `github_token` input (fine-grained PAT or app token with required repo environment/deployment rights), or delete environment manually.

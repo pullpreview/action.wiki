@@ -61,9 +61,6 @@ pre_script:
 ttl:
   description: "Max preview lifetime (e.g. 10h, 5d, infinite)"
   default: "infinite"
-comment_pr:
-  description: "Whether to post/update PR comments for build/ready/error/destroy"
-  default: "true"
 ```
 
 ## Notes

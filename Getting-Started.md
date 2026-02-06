@@ -40,7 +40,6 @@ concurrency: ${{ github.ref }}
 
 permissions:
   contents: read
-  deployments: write
   pull-requests: write
   statuses: write
 
@@ -70,9 +69,9 @@ Open a PR, add the `pullpreview` label, and watch the workflow run.
 
 You will get:
 
-- commit/deployment statuses
+- commit statuses
 - PR comment updates (building/ready/error/destroyed)
-- GitHub job summary with preview + deployment links
+- GitHub job summary with preview + logs links
 - SSH connection details in logs and summary when deploy succeeds
 
 For more patterns, see [[Workflow Examples]] and [[Lifecycle]].

@@ -27,4 +27,9 @@ Operations:
 
 PullPreview is open source. A license is required for for-profit repositories ([details](https://pullpreview.com)).
 
+Breaking change note:
+
+- GitHub Deployments/Environments integration was removed in the Go runtime.
+- PullPreview PR status comments are now always enabled (`comment_pr` was removed).
+
 Next: [[Getting Started]]

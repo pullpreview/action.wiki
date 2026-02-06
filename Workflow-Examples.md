@@ -14,7 +14,6 @@ concurrency: ${{ github.ref }}
 
 permissions:
   contents: read
-  deployments: write
   pull-requests: write
   statuses: write
 
@@ -57,18 +56,6 @@ jobs:
   with:
     app_path: .
     registries: docker://${{ secrets.GHCR_PAT }}@ghcr.io
-  env:
-    AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-    AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-```
-
-## Disable PR comments
-
-```yaml
-- uses: pullpreview/action@v5
-  with:
-    app_path: .
-    comment_pr: false
   env:
     AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
     AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

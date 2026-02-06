@@ -1,16 +1,34 @@
-Sometimes things do not work as they should. Action could be timing out due to a non-obvious error, docker containers could fail to start due to an error in your code, or the underlying instance might misbehave.
+Common checks:
 
-Easiest things you could do first:
-- start fresh: remove the pullpreview label, wait until the environment is destroyed, then re-apply the label. This will make sure you start from a fresh instance.
-- increase instance size: sometimes the deployment seems to hang forever, especially when building anything related to node / webpack, since it uses enormous amounts of memory to compile bundles. A 2GB swap is enabled on the instances (which is meant so that you don't need to switch to a larger instance just for some compilation), but sometimes it's not enough or gets too slow and your deployment can time out.
-- if related to timeout issues: increase the timeout by 10min to see if it makes any difference.
+- Remove the label, wait for destroy, then re-label to start fresh.
+- Increase `instance_type` if builds are memory-heavy.
+- Increase workflow `timeout-minutes` if your stack boots slowly.
 
-If need to debug further:
-- log into the EC2 instance while the deployment is occurring, and have a look around with `htop`, `docker logs`, `docker ps` etc. see if you are running out of memory or see misbehaving containers.
-- log into the EC2 instance, and manually start the compose stack to see if any errors are output interactively:
+Useful runtime diagnostics:
 
+- Review Action logs for heartbeat/SSH/compose output.
+- SSH into instance and inspect Docker state:
+
+```bash
+ssh ec2-user@<ip>
+docker ps -a
+docker logs <container>
 ```
-ssh ec2-user@IP
-cd /app
-env $(cat /etc/pullpreview/env) docker-compose -f docker-compose.yml,docker-compose.preview.yml up
-```
+
+If preview deploys but URL is not reachable:
+
+- verify compose service health checks
+- verify `ports` / `default_port`
+- if using `proxy_tls`, verify target mapping (`proxy_tls: service:port`)
+
+If private images fail to pull:
+
+- set `registries` input
+- ensure token has pull rights for that registry
+
+If environment cleanup logs show:
+
+- `403 Resource not accessible by integration` during environment delete
+
+then your token lacks permission for GitHub environment deletion in that context.
+Use a stronger `github_token` input (fine-grained PAT or app token with required repo environment/deployment rights), or delete environment manually.

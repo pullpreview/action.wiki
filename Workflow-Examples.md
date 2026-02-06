@@ -1,118 +1,86 @@
-## Workflow file with `master` branch always on
+## Basic workflow with always-on branch
 
 ```yaml
-# .github/workflows/pullpreview.yml
 name: PullPreview
 on:
+  schedule:
+    - cron: "30 */4 * * *"
   push:
     branches: [master]
   pull_request:
-    types: [labeled, unlabeled, synchronize, closed, reopened]
+    types: [labeled, unlabeled, synchronize, closed, reopened, opened]
 
 concurrency: ${{ github.ref }}
 
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: write
+  statuses: write
+
 jobs:
   deploy:
-    name: Deploy
-    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || (github.event.action != 'closed' && github.event.action != 'unlabeled' && (github.event.label.name == 'pullpreview' || contains(github.event.pull_request.labels.*.name, 'pullpreview')))
+    runs-on: ubuntu-slim
     timeout-minutes: 30
-    permissions:
-      contents: read # to fetch code (actions/checkout)
-      deployments: write # to delete deployments
-      pull-requests: write # to remove labels
-      statuses: write # to create commit status
     steps:
-    - uses: actions/checkout@v2
-    - uses: pullpreview/action@v5
-      with:
-        # Those GitHub users will have SSH access to the servers
-        admins: crohr,other-github-user
-        # A staging environment will always exist for the master branch
-        always_on: master
-        # Use the cidrs option to restrict access to the live environments to specific IP ranges
-        cidrs: "0.0.0.0/0"
-        # PullPreview will use those 2 files when running docker-compose up
-        compose_files: docker-compose.yml,docker-compose.staging.yml
-        # The preview URL will target this port
-        default_port: 80
-        # Use a 512MB RAM instance type instead of the default 2GB
-        instance_type: nano
-        # Ports to open on the server
-        ports: 80,5432
-      env:
-        AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
-        AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
-        AWS_REGION: "us-east-1"
+      - uses: actions/checkout@v5
+      - uses: pullpreview/action@v5
+        with:
+          admins: "@collaborators/push"
+          always_on: master
+          app_path: .
+          instance_type: micro
+          ttl: 1h
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: us-east-1
 ```
 
-## Workflow file with `.env` generated from GitHub Secrets
-
-This example demonstrates how to use GitHub Secrets to generate a
-custom `.env` file for use in your docker-compose YAML file:
+## Automatic HTTPS with `proxy_tls`
 
 ```yaml
-# .github/workflows/pullpreview.yml
-name: PullPreview
-on:
-  pull_request:
-    types: [labeled, unlabeled, synchronize, closed, reopened]
-
-concurrency: ${{ github.ref }}
-
-jobs:
-  deploy:
-    name: Deploy
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read # to fetch code (actions/checkout)
-      deployments: write # to delete deployments
-      pull-requests: write # to remove labels
-      statuses: write # to create commit status
-    steps:
-    - uses: actions/checkout@v2
-    - name: Generate env file
-      env:
-        SECRET1: ${{ secrets.SECRET1 }}
-        SECRET2: ${{ secrets.SECRET2 }}
-      run: |
-        echo "VALUE1=$SECRET1" >> .env
-        echo "VALUE2=$SECRET2" >> .env
-    - uses: pullpreview/action@v5
-      env:
-        AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
-        AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+- uses: pullpreview/action@v5
+  with:
+    app_path: .
+    proxy_tls: web:8080
+  env:
+    AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+    AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 ```
 
-## Workflow file with multiple Compose files
-
-Here we specify 2 compose files to be used, to take advantage of the Compose extension mechanism (cf. [official Docker documentation](https://docs.docker.com/compose/extends/)). The `docker-compose.staging.yml` file could contain additional environment variables or different port mappings for instance.
+## Private registry images (GHCR)
 
 ```yaml
-# .github/workflows/pullpreview.yml
-name: PullPreview
-on:
-  pull_request:
-    types: [labeled, unlabeled, synchronize, closed, reopened]
+- uses: pullpreview/action@v5
+  with:
+    app_path: .
+    registries: docker://${{ secrets.GHCR_PAT }}@ghcr.io
+  env:
+    AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+    AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+```
 
-concurrency: ${{ github.ref }}
+## Disable PR comments
 
-jobs:
-  deploy:
-    name: Deploy
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: read # to fetch code (actions/checkout)
-      deployments: write # to delete deployments
-      pull-requests: write # to remove labels
-      statuses: write # to create commit status
-    steps:
-    - uses: actions/checkout@v2
-    - uses: pullpreview/action@v5
-      with:
-        compose_files: "docker-compose.yml,docker-compose.staging.yml"
-      env:
-        AWS_ACCESS_KEY_ID: "${{ secrets.AWS_ACCESS_KEY_ID }}"
-        AWS_SECRET_ACCESS_KEY: "${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+```yaml
+- uses: pullpreview/action@v5
+  with:
+    app_path: .
+    comment_pr: false
+  env:
+    AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+    AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+```
+
+## Multiple compose files
+
+```yaml
+- uses: pullpreview/action@v5
+  with:
+    compose_files: docker-compose.yml,docker-compose.pullpreview.yml
+  env:
+    AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+    AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 ```

@@ -1,7 +1,17 @@
-The PullPreview workflow will set the following [action outputs](https://help.github.com/en/actions/reference/workflow-commands-for-github-actions#setting-an-output-parameter):
+PullPreview writes the following [action outputs](https://docs.github.com/actions/using-jobs/defining-outputs-for-jobs):
 
-* `url`: The preview environment URL.
+- `url`: preview environment URL
+- `host`: public hostname/IP of preview server
+- `username`: SSH username for preview server
 
-* `host`: The hostname or IP address of the preview server.
+Example:
 
-* `username`: The username that can be used to SSH into the preview server.
+```yaml
+- id: pullpreview
+  uses: pullpreview/action@v5
+
+- name: Print preview URL
+  run: echo "Preview URL: ${{ steps.pullpreview.outputs.url }}"
+```
+
+When `proxy_tls` is enabled, `url` is an HTTPS URL on port `443`.

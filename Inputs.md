@@ -1,75 +1,73 @@
-The PullPreview action allows various options to be specified in the `with` section of the workflow:
+The PullPreview action supports the following `with:` inputs.
 
 ```yaml
 app_path:
-  description: "The path to your application containing a docker-compose file"
+  description: "Path to your application containing Docker Compose files"
   default: "/github/workspace"
-  required: false
 always_on:
-  description: "List of always-on branches, irrespective of whether they correspond to an open Pull Request, comma-separated"
+  description: "Always-on branches, comma-separated"
   default: ""
 dns:
-  description: "Which DNS suffix to use"
+  description: "DNS suffix to use"
   default: "my.preview.run"
 max_domain_length:
-  description: "Maximum length of fully qualified domain name. Note that it cannot be greater than 62 characters due to LetsEncrypt restrictions."
+  description: "Maximum fully-qualified domain length (<= 62)"
   default: "62"
 label:
-  description: "Label to use for triggering preview deployments"
+  description: "Label that triggers preview deployments"
   default: "pullpreview"
 github_token:
-  description: "The GitHub access token used to perform GitHub API operations. A custom token is only required for auto-cleanup of GitHub environment objects."
+  description: "GitHub token for statuses/deployments/comments/cleanup"
   default: "${{ github.token }}"
 admins:
-  description: "Logins of GitHub users that will have their SSH key installed on the instance, comma-separated"
-  required: false
+  description: "GitHub logins with SSH access, comma-separated"
   default: "@collaborators/push"
 ports:
-  description: "Ports to open for external access on the preview server (port 22 is always open), comma-separated"
-  required: false
+  description: "Ports opened on Lightsail instance (22 is always opened)"
   default: "80/tcp,443/tcp"
 cidrs:
-  description: "The IP address, or range of IP addresses in CIDR notation, that are allowed to connect to the instance"
-  required: false
+  description: "CIDRs allowed to connect to preview server"
   default: "0.0.0.0/0"
 default_port:
-  description: "The port to use when building the preview URL"
-  required: false
+  description: "Port used to build preview URL"
   default: "80"
 compose_files:
-  description: "Compose files to use when running docker-compose up, comma-separated"
-  required: false
+  description: "Compose files to use, comma-separated"
   default: "docker-compose.yml"
 compose_options:
-  description: "Additional options to pass to docker-compose up, comma-separated"
-  required: false
+  description: "Extra args appended to docker compose up"
   default: "--build"
 license:
   description: "PullPreview license"
-  required: false
   default: ""
 instance_type:
-  description: "Instance type to use"
-  required: false
+  description: "Lightsail instance type"
   default: "small"
 deployment_variant:
-  description: "Deployment variant, which allows launching multiple deployments per PR (4 chars max)"
-  required: false
+  description: "Variant suffix for multi-env PR deployments (max 4 chars)"
   default: ""
 provider:
-  description: "Cloud provider to use: lightsail"
-  required: false
+  description: "Cloud provider"
   default: "lightsail"
 registries:
-  description: "Names of private registries to authenticate against. E.g. docker://username:password@ghcr.io"
-  required: false
+  description: "Private registry credentials, e.g. docker://user:pass@ghcr.io"
+  default: ""
+proxy_tls:
+  description: "Automatic HTTPS forwarding with Let's Encrypt (format: service:port)"
   default: ""
 pre_script:
-  description: "Path to a bash script to run on the instance, before calling docker compose, relative to the app_path"
-  required: false
+  description: "Path to shell script run before docker compose"
   default: ""
 ttl:
-  description: "Maximum time to live for deployments (e.g. 10h, 5d, infinite)"
-  required: false
+  description: "Max preview lifetime (e.g. 10h, 5d, infinite)"
   default: "infinite"
+comment_pr:
+  description: "Whether to post/update PR comments for build/ready/error/destroy"
+  default: "true"
 ```
+
+## Notes
+
+- `proxy_tls` forces preview URL generation to HTTPS (`:443`) and opens `443` while suppressing `80` firewall exposure.
+- With `admins: "@collaborators/push"`, PullPreview loads push collaborators from GitHub API (`affiliation=all`, `permission=push`) and currently uses the first page (up to 100 users). A warning is logged if more exist.
+- SSH public keys are fetched via GitHub API and cached between workflow runs through the action cache.

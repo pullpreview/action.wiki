@@ -1,15 +1,27 @@
-When you add the `pullpreview` label to a PR, this is what happens, assuming you have correctly set up your workflow file:
+When you add the `pullpreview` label to a PR:
 
-* A GitHub Action workflow is triggered: your repository code is checked out at the exact reference used by your PR.
-* If no existing instance exists for that PR, a new instance is provisioned on AWS Lightsail.
-* When the instance is ready, your code is synchronised to the instance. This uses ephemeral SSH credentials that are automatically expired.
-* `docker-compose` is run on the instance. This builds and runs your application.
-* If the deployment is successful, the preview URL is added at the bottom of your PR, and is also visible in the Deployments page of your repository. In the GitHub Action logs for the workflow, you can also find the details to SSH into the instance, as well as the preview URL.
-* If the deployment has failed, the failure is reported into the Checks section at the bottom of your PR.
+- A GitHub Actions workflow runs on the PR commit.
+- If needed, PullPreview provisions a Lightsail instance.
+- App files are synced to the instance.
+- Compose is executed from the GitHub runner against the remote Docker engine via Docker context.
+- Commit status + deployment status are updated.
+- A PR status comment is created/updated (if `comment_pr: true`).
+- A GitHub job summary is written with links and connection details.
 
-After the first deployment:
-* a new deployment will be triggered every time you push new code to the branch of your PR, but only if those changes are mergeable with the base branch. If you have conflicts, then PullPreview will not run.
-* if you remove the `pullpreview` label, the instance will be destroyed. If you then relabel the PR, the instance will be recreated from scratch.
-* if you close the PR, the instance is automatically removed, and the `pullpreview` label is removed.
-* if you merge the PR, the instance is automatically removed, and the `pullpreview` label is removed.
-* if an instance is removed after the `ttl` is expired, the `pullpreview` label is removed.
+After first deployment:
+
+- New pushes to the PR branch trigger redeploys (when mergeable).
+- Removing the trigger label destroys the preview.
+- Closing/merging the PR destroys the preview and removes the trigger label.
+- `ttl` can auto-expire old previews and remove labels.
+
+On successful deploy:
+
+- URL appears in deployment/status surfaces.
+- Action output `url` is set.
+- SSH instructions are logged and summarized.
+
+On destroy:
+
+- PR comment is updated to show destroy progress/result.
+- GitHub environment/deployments cleanup is attempted.

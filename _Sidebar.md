@@ -1,27 +1,15 @@
-## Start here
+### PullPreview Wiki
 
-* [[Getting Started]]
-
-## Workflow configuration
-* [[Lifecycle]]
-* [[Workflow examples]]
-* [[Workflow inputs|Inputs]]
-* [[Workflow outputs|Outputs]]
-* [[Using a custom domain]]
-* [[Multi-environments per PR|Deploying-multiple-preview-environments-per-pull-request]]
-
-## Application configuration
-* [[Environment variables]]
-* [[SSL HTTPS Configuration]]
-* [[Seed Data]]
-* [[Private docker registries]]
-* [[Running a script before deployment]]
-
-## Providers
-* [[Recommended AWS Configuration]]
-* [[Server instances]]
-
-## Misc
-
-* [[FAQ]]
-* [[Troubleshooting]]
+- [[Home]]
+- [[Getting Started]]
+- [[Workflow Examples]]
+- [[Inputs]]
+- [[Outputs]]
+- [[Lifecycle]]
+- [[PR Comments and Job Summary]]
+- [[Seed Data]]
+- [[SSL HTTPS Configuration]]
+- [[Private docker registries]]
+- [[Recommended AWS Configuration]]
+- [[Troubleshooting]]
+- [[FAQ]]

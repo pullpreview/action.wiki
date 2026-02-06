@@ -17,7 +17,7 @@ label:
   description: "Label that triggers preview deployments"
   default: "pullpreview"
 github_token:
-  description: "GitHub token for statuses/deployments/comments/cleanup"
+  description: "GitHub token for labels/comments/collaborators/keys API calls"
   default: "${{ github.token }}"
 admins:
   description: "GitHub logins with SSH access, comma-separated"

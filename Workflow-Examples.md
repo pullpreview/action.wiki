@@ -15,7 +15,6 @@ concurrency: ${{ github.ref }}
 permissions:
   contents: read
   pull-requests: write
-  statuses: write
 
 jobs:
   deploy:

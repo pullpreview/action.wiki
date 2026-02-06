@@ -17,7 +17,7 @@ The comment includes:
 - latest commit
 - deployment state
 - preview URL (or pending/destroyed marker)
-- link to workflow logs
+- link to job logs (when job id is available)
 
 ## 2. GitHub job summary
 
@@ -28,11 +28,11 @@ For successful deploys it includes:
 - repository / branch / commit
 - status
 - preview URL link
-- workflow logs link
+- job logs link
 - SSH username / IP / command
 
 It ends with:
 
-- `Powered by PullPreview`
+- `Powered by [⚡](https://pullpreview.com) PullPreview`
 
 This summary is visible from the workflow run UI and helps reviewers/operators navigate quickly.

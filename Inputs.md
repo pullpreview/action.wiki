@@ -3,7 +3,7 @@ The PullPreview action supports the following `with:` inputs.
 ```yaml
 app_path:
   description: "Path to your application containing Docker Compose files"
-  default: "/github/workspace"
+  default: "."
 always_on:
   description: "Always-on branches, comma-separated"
   default: ""

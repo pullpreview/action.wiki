@@ -56,7 +56,7 @@ proxy_tls:
   description: "Automatic HTTPS forwarding with Let's Encrypt (format: service:port)"
   default: ""
 pre_script:
-  description: "Path to shell script run before docker compose"
+  description: "Path to local shell script (relative to app_path) executed inline over SSH before docker compose (self-contained)"
   default: ""
 ttl:
   description: "Max preview lifetime (e.g. 10h, 5d, infinite)"

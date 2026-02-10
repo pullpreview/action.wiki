@@ -9,6 +9,7 @@
 - [[PR Comments and Job Summary]]
 - [[Seed Data]]
 - [[SSL HTTPS Configuration]]
+- [[Using a custom domain]]
 - [[Private docker registries]]
 - [[Recommended AWS Configuration]]
 - [[Troubleshooting]]

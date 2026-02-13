@@ -6,6 +6,7 @@
 - [[Workflow Examples]]
 - [[Inputs]]
 - [[Outputs]]
+- [[Providers]]
 - [[Lifecycle]]
 - [[PR Comments and Job Summary]]
 - [[Seed Data]]

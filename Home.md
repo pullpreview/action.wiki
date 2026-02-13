@@ -1,4 +1,4 @@
-PullPreview is a GitHub Action that starts live preview environments for pull requests and branches in your own AWS account.
+PullPreview is a GitHub Action that starts live preview environments for pull requests and branches in your own cloud account (AWS Lightsail or Hetzner).
 
 Quick start:
 
@@ -18,6 +18,7 @@ Core behavior:
 Operations:
 
 - [[Recommended AWS Configuration]]
+- [[Providers]]
 - [[Troubleshooting]]
 - [[Server instances]]
 - [[Environment variables]]

@@ -32,7 +32,7 @@ go build -o pullpreview ./cmd/pullpreview
 
 ```bash
 # Deploy a local project
-pullpreview up ./path/to/app --name pullpreview-local
+pullpreview up ./path/to/app --name pullpreview-local --instance-type small --region us-east-1
 
 # List deployments created by PullPreview
 pullpreview list
@@ -48,23 +48,22 @@ Other command:
 pullpreview github-sync ./path/to/app
 ```
 
-## Hetzner local env setup
+## Hetzner local usage
 
-For `provider: hetzner`, configure these environment variables:
+For `provider: hetzner`, use CLI flags and `PULLPREVIEW_PROVIDER`:
 
-- `PULLPREVIEW_PROVIDER=hetzner`
-- `HCLOUD_TOKEN` (or `HETZNER_API_TOKEN`)
-- optional: `HETZNER_LOCATION`, `HETZNER_IMAGE`, `HETZNER_SERVER_TYPE`, `HETZNER_USERNAME`
+- `PULLPREVIEW_PROVIDER=hetzner` (env)
+- `HCLOUD_TOKEN` (env)
 
 Example:
 
 ```bash
-export PULLPREVIEW_PROVIDER=hetzner
-export HCLOUD_TOKEN="..."
-export HETZNER_LOCATION=nbg1
-export HETZNER_IMAGE=ubuntu-24.04
-export HETZNER_SERVER_TYPE=cpx21
-export HETZNER_USERNAME=root
+PULLPREVIEW_PROVIDER=hetzner \
+HCLOUD_TOKEN=... \
+pullpreview up ./path/to/app \
+  --region nbg1 \
+  --image ubuntu-24.04 \
+  --instance-type cpx21
 ```
 
 If you keep values in a `.env` file, source it manually before commands:
@@ -77,5 +76,5 @@ set +a
 
 ### Notes
 
-- Hetzner currently does not use dedicated action inputs.
-- `pullpreview` uses action/runtime defaults for non-specified fields; if you need deterministic local runs, pass explicit flags.
+- `--region` and `--image` are the only region/image inputs used by the CLI and action.
+- `--instance-type` controls the instance size for both AWS and Hetzner.

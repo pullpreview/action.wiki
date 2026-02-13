@@ -41,8 +41,14 @@ license:
   description: "PullPreview license"
   default: ""
 instance_type:
-  description: "Lightsail instance type"
+  description: "Instance type to use (provider-specific)"
   default: "small"
+region:
+  description: "Provider region override (`AWS_REGION` or Hetzner location)"
+  default: ""
+image:
+  description: "Instance image for providers that support it (`ubuntu-24.04` default for Hetzner)"
+  default: "ubuntu-24.04"
 deployment_variant:
   description: "Variant suffix for multi-env PR deployments (max 4 chars)"
   default: ""
@@ -68,9 +74,6 @@ ttl:
 - `proxy_tls` forces preview URL generation to HTTPS (`:443`) and opens `443` while suppressing `80` firewall exposure.
 - With `admins: "@collaborators/push"`, PullPreview loads push collaborators from GitHub API (`affiliation=all`, `permission=push`) and currently uses the first page (up to 100 users). A warning is logged if more exist.
 - SSH public keys are fetched via GitHub API and cached between workflow runs through the action cache.
-- `provider: hetzner` uses environment variables instead of dedicated action inputs:
-  - `HCLOUD_TOKEN` (or `HETZNER_API_TOKEN`) is required
-  - optional `HETZNER_LOCATION`
-  - optional `HETZNER_IMAGE`
-  - optional `HETZNER_SERVER_TYPE`
-  - optional `HETZNER_USERNAME`
+- `provider: hetzner` requires `HCLOUD_TOKEN` and uses shared action inputs:
+  - optional `region` (defaults to `nbg1`)
+  - optional `image` (defaults to `ubuntu-24.04`)

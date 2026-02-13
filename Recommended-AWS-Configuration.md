@@ -1,36 +1,68 @@
-This page presents the recommended setup, in ascending order of complexity. Steps 1 & 2 are the most important.
+This page presents the recommended AWS setup for PullPreview on Lightsail.
 
-## 1. Dedicated AWS IAM User
+## 1. Use GitHub OIDC + `AssumeRole` (recommended)
 
-Make sure you don't reuse your own AWS credentials for PullPreview. You should create a dedicated IAM user (e.g. `pullpreview`) with programmatic access only.
+Prefer short-lived credentials via GitHub OIDC instead of long-lived `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`.
 
-If you cannot create a new user, then at least make sure to create a secondary key and use that. This way you can disable it easily should anything happen.
+In your workflow:
 
-## 2. Restricted AWS IAM Policy
+- grant `id-token: write` permission
+- call `aws-actions/configure-aws-credentials` with `role-to-assume`
+- run PullPreview after credentials are configured
 
-The next step would be to assign a more restricted IAM Policy to the IAM User. PullPreview only requires access to Lightsail resources, therefore the recommended IAM Policy to assign to the User would be the following:
+Example:
 
+```yaml
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+steps:
+  - uses: actions/checkout@v5
+
+  - name: Configure AWS credentials (OIDC)
+    uses: aws-actions/configure-aws-credentials@v5
+    with:
+      role-to-assume: arn:aws:iam::123456789012:role/pullpreview
+      aws-region: us-east-1
+
+  - uses: pullpreview/action@v6
 ```
+
+Official setup docs:
+
+- GitHub: [Configuring OpenID Connect in Amazon Web Services](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
+- AWS IAM: [Create an OpenID Connect (OIDC) identity provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html)
+- AWS IAM: [Create a role for OIDC federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html)
+
+## 2. Restrict IAM policy on the assumed role
+
+PullPreview only requires Lightsail API access, so keep the role policy limited:
+
+```json
 {
-    "Version": "2012-10-17",
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": [
-                "lightsail:*"
-            ],
-            "Resource": "*"
-        }
-    ]
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "lightsail:*"
+      ],
+      "Resource": "*"
+    }
+  ]
 }
 ```
 
-When this is done, make sure to remove any other IAM Policy associated with the IAM User.
+Also restrict the role trust policy to your repository (and optionally branch/environment) using OIDC token conditions.
 
-## 3. Isolated AWS Account
+## 3. (Optional) Isolated AWS account
 
-For security and billing reasons, you may also want to create an AWS sub-account dedicated to your review environments. Sub-accounts can be accessed from your primary account by switching roles, and billing charges can be shown per-account in the consolidated billing, which is pretty convenient.
-
-If you are using an AWS sub-account, then you will need to create the IAM User and Policy in that account.
+For security and billing separation, you can create a dedicated AWS account for preview environments and place the OIDC role there.
 
 &rarr; [Procedure to create AWS sub-accounts](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_create.html)
+
+## 4. Fallback if OIDC is not possible
+
+If your org cannot use OIDC yet, use a dedicated IAM user with a dedicated access key pair scoped to PullPreview only, and keep the same least-privilege policy.

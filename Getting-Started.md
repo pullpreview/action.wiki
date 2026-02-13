@@ -10,9 +10,12 @@ If your compose file is elsewhere, set `app_path` and/or `compose_files` in work
 
 Create a repository label named `pullpreview` (or use another label and set `label` input).
 
-## 3. Configure AWS credentials
+## 3. Configure cloud credentials
 
-PullPreview provisions Lightsail instances in your AWS account.
+By default, PullPreview provisions Lightsail instances in your AWS account.
+You can also use Hetzner by setting `provider: hetzner`.
+
+### Lightsail (default)
 
 Add repository secrets:
 
@@ -21,6 +24,19 @@ Add repository secrets:
 - optional `AWS_REGION` (defaults to `us-east-1`)
 
 For least privilege setup, see [[Recommended AWS Configuration]].
+
+### Hetzner
+
+Add repository secret:
+
+- `HCLOUD_TOKEN`
+
+And set action inputs:
+
+- `provider: hetzner`
+- optional `region` (defaults to `nbg1`)
+- optional `image` (defaults to `ubuntu-24.04`)
+- optional `instance_type` (defaults to `cpx21`)
 
 ## 4. Add workflow file
 
@@ -54,12 +70,20 @@ jobs:
           admins: "@collaborators/push"
           always_on: master
           app_path: .
+          # optional: switch provider
+          # provider: hetzner
+          # region: nbg1
+          # image: ubuntu-24.04
+          # instance_type: cpx21
           # optional: automatic HTTPS termination with Let's Encrypt
           # proxy_tls: web:80
         env:
+          # Lightsail credentials (default provider)
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: us-east-1
+          # Hetzner credential (only when provider: hetzner)
+          # HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
 ```
 
 ## 5. Deploy

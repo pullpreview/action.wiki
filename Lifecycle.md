@@ -1,7 +1,7 @@
 When you add the `pullpreview` label to a PR:
 
 - A GitHub Actions workflow runs on the PR commit.
-- If needed, PullPreview provisions a Lightsail instance.
+- If needed, PullPreview provisions an instance on the configured provider (`lightsail` or `hetzner`).
 - App files are synced to the instance.
 - Compose is executed from the GitHub runner against the remote Docker engine via Docker context.
 - Commit status is updated.

@@ -2,11 +2,12 @@
 
 There are a few aspects to that question:
 
-* The PullPreview action itself is fully open-source. Which means you can audit the source code to make sure we're not shipping your AWS credentials or your code somewhere.
+* The PullPreview action itself is fully open-source. Which means you can audit the source code to make sure we're not shipping your cloud credentials (AWS or Hetzner) or your code somewhere.
 
-* GitHub actions don't run for pull requests originating from forked repositories ([source](https://help.github.com/en/actions/getting-started-with-github-actions/about-github-actions)). This means your AWS credentials can't be read by an external contributor committing a specifically-crafted workflow file.
+* GitHub actions don't run for pull requests originating from forked repositories ([source](https://help.github.com/en/actions/getting-started-with-github-actions/about-github-actions)). This means your cloud credentials can't be read by an external contributor committing a specifically-crafted workflow file.
 
-* We recommend that you configure an AWS User for PullPreview as per the [[Recommended AWS Configuration]] setup.
+* For Lightsail users, we recommend GitHub OIDC-based role assumption (short-lived AWS credentials) as shown in [[Recommended AWS Configuration]].  
+  For Hetzner users, use a dedicated `HCLOUD_TOKEN` with the minimum required scope.
 
 ## Why isn't it free? Isn't it just a simple `docker-compose up`?
 

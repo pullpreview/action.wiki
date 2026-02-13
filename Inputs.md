@@ -23,7 +23,7 @@ admins:
   description: "GitHub logins with SSH access, comma-separated"
   default: "@collaborators/push"
 ports:
-  description: "Ports opened on Lightsail instance (22 is always opened)"
+  description: "Ports opened on preview instance (22 is always opened)"
   default: "80/tcp,443/tcp"
 cidrs:
   description: "CIDRs allowed to connect to preview server"
@@ -53,7 +53,7 @@ deployment_variant:
   description: "Variant suffix for multi-env PR deployments (max 4 chars)"
   default: ""
 provider:
-  description: "Cloud provider"
+  description: "Cloud provider (`lightsail` or `hetzner`)"
   default: "lightsail"
 registries:
   description: "Private registry credentials, e.g. docker://user:pass@ghcr.io"
@@ -77,3 +77,4 @@ ttl:
 - `provider: hetzner` requires `HCLOUD_TOKEN` and uses shared action inputs:
   - optional `region` (defaults to `nbg1`)
   - optional `image` (defaults to `ubuntu-24.04`)
+  - optional `instance_type` (`cpx21` default when unset or when using `small`/`micro`)

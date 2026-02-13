@@ -78,7 +78,6 @@ jobs:
       - uses: pullpreview/action@v6
         with:
           admins: "@collaborators/push"
-          always_on: master
           app_path: .
           # optional: switch provider
           # provider: hetzner

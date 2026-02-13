@@ -1,4 +1,4 @@
-## Basic workflow with always-on branch
+## Basic workflow
 
 Unless stated otherwise, examples below use the default `lightsail` provider.  
 For Hetzner, add `provider: hetzner` and set both `HCLOUD_TOKEN` and `HETZNER_CA_KEY` in `env:`.
@@ -37,7 +37,6 @@ jobs:
       - uses: pullpreview/action@v6
         with:
           admins: "@collaborators/push"
-          always_on: master
           app_path: .
           instance_type: micro
           ttl: 1h
@@ -68,7 +67,6 @@ jobs:
       - uses: pullpreview/action@v6
         with:
           admins: "@collaborators/push"
-          always_on: master
           provider: hetzner
           region: nbg1
           image: ubuntu-24.04

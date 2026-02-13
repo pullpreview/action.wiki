@@ -4,9 +4,6 @@ The PullPreview action supports the following `with:` inputs.
 app_path:
   description: "Path to your application containing Docker Compose files"
   default: "."
-always_on:
-  description: "Always-on branches, comma-separated"
-  default: ""
 dns:
   description: "DNS suffix to use"
   default: "my.preview.run"

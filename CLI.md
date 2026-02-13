@@ -54,16 +54,24 @@ For `provider: hetzner`, use CLI flags and `PULLPREVIEW_PROVIDER`:
 
 - `PULLPREVIEW_PROVIDER=hetzner` (env)
 - `HCLOUD_TOKEN` (env)
+- `HETZNER_CA_KEY` (env, private SSH CA key)
 
 Example:
 
 ```bash
 PULLPREVIEW_PROVIDER=hetzner \
+HETZNER_CA_KEY="$(cat ~/.ssh/hetzner_ca_key)" \
 HCLOUD_TOKEN=... \
 pullpreview up ./path/to/app \
   --region nbg1 \
   --image ubuntu-24.04 \
   --instance-type cpx21
+```
+
+You can generate a compatible CA key with:
+
+```bash
+ssh-keygen -t rsa -b 3072 -m PEM -N "" -f ~/.ssh/hetzner_ca_key
 ```
 
 If you keep values in a `.env` file, source it manually before commands:

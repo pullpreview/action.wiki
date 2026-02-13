@@ -30,6 +30,16 @@ For least privilege setup, see [[Recommended AWS Configuration]].
 Add repository secret:
 
 - `HCLOUD_TOKEN`
+- `HETZNER_CA_KEY`
+
+`HETZNER_CA_KEY` is a private SSH key used by PullPreview as an SSH CA for per-run cert authentication.
+Generate one once and store it as a secret:
+
+```bash
+ssh-keygen -t rsa -b 3072 -m PEM -N "" -f hetzner_ca_key
+```
+
+Keep only the private key in the secret (do not upload the `.pub` file).
 
 And set action inputs:
 
@@ -84,6 +94,7 @@ jobs:
           AWS_REGION: us-east-1
           # Hetzner credential (only when provider: hetzner)
           # HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+          # HETZNER_CA_KEY: ${{ secrets.HETZNER_CA_KEY }}
 ```
 
 ## 5. Deploy

@@ -74,7 +74,7 @@ ttl:
 - `proxy_tls` forces preview URL generation to HTTPS (`:443`) and opens `443` while suppressing `80` firewall exposure.
 - With `admins: "@collaborators/push"`, PullPreview loads push collaborators from GitHub API (`affiliation=all`, `permission=push`) and currently uses the first page (up to 100 users). A warning is logged if more exist.
 - SSH public keys are fetched via GitHub API and cached between workflow runs through the action cache.
-- `provider: hetzner` requires `HCLOUD_TOKEN` and uses shared action inputs:
+- `provider: hetzner` requires `HCLOUD_TOKEN` and `HETZNER_CA_KEY` and uses shared action inputs:
   - optional `region` (defaults to `nbg1`)
   - optional `image` (defaults to `ubuntu-24.04`)
   - optional `instance_type` (`cpx21` default when unset or when using `small`/`micro`)

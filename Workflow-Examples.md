@@ -1,7 +1,15 @@
 ## Basic workflow with always-on branch
 
 Unless stated otherwise, examples below use the default `lightsail` provider.  
-For Hetzner, add `provider: hetzner` and set `HCLOUD_TOKEN` in `env:`.
+For Hetzner, add `provider: hetzner` and set both `HCLOUD_TOKEN` and `HETZNER_CA_KEY` in `env:`.
+
+You can generate a temporary CA private key with:
+
+```bash
+ssh-keygen -t rsa -b 3072 -m PEM -N "" -f hetzner_ca_key
+```
+
+Add `HETZNER_CA_KEY` (the private key content, not `.pub`) to your repository secrets.
 
 ```yaml
 name: PullPreview
@@ -68,6 +76,7 @@ jobs:
           ttl: 1h
         env:
           HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+          HETZNER_CA_KEY: ${{ secrets.HETZNER_CA_KEY }}
 ```
 
 ## Automatic HTTPS with `proxy_tls`

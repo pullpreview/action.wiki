@@ -7,7 +7,7 @@ There are a few aspects to that question:
 * GitHub actions don't run for pull requests originating from forked repositories ([source](https://help.github.com/en/actions/getting-started-with-github-actions/about-github-actions)). This means your cloud credentials can't be read by an external contributor committing a specifically-crafted workflow file.
 
 * For Lightsail users, we recommend GitHub OIDC-based role assumption (short-lived AWS credentials) as shown in [[Recommended AWS Configuration]].  
-  For Hetzner users, use a dedicated `HCLOUD_TOKEN` with the minimum required scope.
+  For Hetzner users, use a dedicated `HCLOUD_TOKEN` with the minimum required scope and set `HETZNER_CA_KEY` to a dedicated SSH CA private key (generated once and stored in Secrets).
 
 ## Why isn't it free? Isn't it just a simple `docker-compose up`?
 

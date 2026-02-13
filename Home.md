@@ -3,6 +3,7 @@ PullPreview is a GitHub Action that starts live preview environments for pull re
 Quick start:
 
 - [[Getting Started]]
+- [[CLI]]
 - [[Workflow Examples]]
 - [[Inputs]] / [[Outputs]]
 

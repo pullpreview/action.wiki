@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Getting Started]]
+- [[CLI]]
 - [[Workflow Examples]]
 - [[Inputs]]
 - [[Outputs]]

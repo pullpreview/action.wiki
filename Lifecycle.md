@@ -1,27 +1,32 @@
-When you add the `pullpreview` label to a PR:
+When you add the configured trigger label to a pull request:
 
-- A GitHub Actions workflow runs on the PR commit.
-- If needed, PullPreview provisions an instance on the configured provider (`lightsail` or `hetzner`).
-- App files are synced to the instance.
-- Compose is executed from the GitHub runner against the remote Docker engine via Docker context.
-- Commit status is updated.
-- A PR status comment is created/updated.
-- A GitHub job summary is written with links and connection details.
+- a GitHub Actions workflow runs on the PR commit
+- PullPreview provisions or restores an instance on the configured provider
+- PullPreview bootstraps the runtime required by the selected deployment target
+- app files are synced to the instance as needed
+- the deployment runs
+- a PR status comment is created or updated
+- a GitHub job summary is written with the preview URL and SSH details
+
+The deployment step differs by target:
+
+- `compose`: PullPreview renders Compose on the runner and deploys it against the remote Docker engine via Docker context.
+- `helm`: PullPreview bootstraps k3s, deploys a Helm release named `app` into a dedicated namespace, and exposes it through a PullPreview-managed Caddy Deployment.
 
 After first deployment:
 
-- New pushes to the PR branch trigger redeploys (when mergeable).
-- Removing the trigger label destroys the preview.
-- Closing/merging the PR destroys the preview and removes the trigger label.
-- `ttl` can auto-expire old previews and remove labels.
+- pushes to the PR branch trigger redeploys
+- removing the trigger label destroys the preview
+- closing or merging the PR destroys the preview
+- scheduled cleanup respects `ttl`
 
 On successful deploy:
 
-- URL appears in deployment/status surfaces.
-- Action output `url` is set.
-- SSH instructions are logged and summarized.
+- the preview URL appears in PR comments and the job summary
+- action outputs are written
+- heartbeat logs include the preview URL, SSH command, and authorized users
 
 On destroy:
 
-- PR comment is updated to show destroy progress/result.
-- GitHub environment/deployments cleanup is attempted.
+- the PR comment is updated to show destroy progress or result
+- the preview instance is terminated

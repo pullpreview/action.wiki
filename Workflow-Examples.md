@@ -1,15 +1,6 @@
-## Basic workflow
+## Basic Compose workflow
 
-Unless stated otherwise, examples below use the default `lightsail` provider.  
-For Hetzner, add `provider: hetzner` and set both `HCLOUD_TOKEN` and `HETZNER_CA_KEY` in `env:`.
-
-You can generate a temporary CA private key with:
-
-```bash
-ssh-keygen -t rsa -b 3072 -m PEM -N "" -f hetzner_ca_key
-```
-
-Add `HETZNER_CA_KEY` (the private key content, not `.pub`) to your repository secrets.
+Unless stated otherwise, examples below use the default `lightsail` provider.
 
 ```yaml
 name: PullPreview
@@ -33,11 +24,12 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
       - uses: pullpreview/action@v6
         with:
-          admins: "@collaborators/push"
+          deployment_target: compose
           app_path: .
+          admins: "@collaborators/push"
           instance_type: micro
           ttl: 1h
         env:
@@ -46,68 +38,131 @@ jobs:
           AWS_REGION: us-east-1
 ```
 
-## Hetzner provider
+## Hetzner Compose workflow
 
-```yaml
-name: PullPreview
-on:
-  schedule:
-    - cron: "30 */4 * * *"
-  push:
-    branches: [master]
-  pull_request:
-    types: [labeled, unlabeled, synchronize, closed, reopened, opened]
+Generate an SSH CA key once:
 
-jobs:
-  deploy:
-    if: github.event_name == 'schedule' || github.event_name == 'push' || github.event.label.name == 'pullpreview' || contains(github.event.pull_request.labels.*.name, 'pullpreview')
-    runs-on: ubuntu-slim
-    steps:
-      - uses: actions/checkout@v5
-      - uses: pullpreview/action@v6
-        with:
-          admins: "@collaborators/push"
-          provider: hetzner
-          region: nbg1
-          image: ubuntu-24.04
-          instance_type: cpx21
-          ttl: 1h
-        env:
-          HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
-          HETZNER_CA_KEY: ${{ secrets.HETZNER_CA_KEY }}
+```bash
+ssh-keygen -t rsa -b 3072 -m PEM -N "" -f hetzner_ca_key
 ```
 
-## Automatic HTTPS with `proxy_tls`
+Store the private key contents as `HETZNER_CA_KEY`.
 
 ```yaml
 - uses: pullpreview/action@v6
   with:
-    app_path: .
+    provider: hetzner
+    deployment_target: compose
+    region: nbg1
+    image: ubuntu-24.04
+    instance_type: cpx21
+    ttl: 1h
+  env:
+    HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+    HETZNER_CA_KEY: ${{ secrets.HETZNER_CA_KEY }}
+```
+
+## Compose with automatic HTTPS
+
+```yaml
+- uses: pullpreview/action@v6
+  with:
+    deployment_target: compose
     proxy_tls: web:8080
+    dns: rev1.click
   env:
     AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
     AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 ```
 
-## Private registry images (GHCR)
+## Compose with private registry images
 
 ```yaml
 - uses: pullpreview/action@v6
   with:
-    app_path: .
+    deployment_target: compose
     registries: docker://${{ secrets.GHCR_PAT }}@ghcr.io
   env:
     AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
     AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 ```
 
-## Multiple compose files
+## Compose with multiple Compose files
 
 ```yaml
 - uses: pullpreview/action@v6
   with:
+    deployment_target: compose
     compose_files: docker-compose.yml,docker-compose.pullpreview.yml
+    compose_options: --build,--remove-orphans
   env:
     AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
     AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
 ```
+
+## Helm with a local chart on Hetzner
+
+```yaml
+name: PullPreview Helm
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, closed, reopened, opened]
+
+jobs:
+  deploy_helm:
+    runs-on: ubuntu-slim
+    if: github.event.label.name == 'pullpreview' || contains(github.event.pull_request.labels.*.name, 'pullpreview')
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pullpreview/action@v6
+        with:
+          provider: hetzner
+          deployment_target: helm
+          chart: ./charts/my-app
+          chart_values: charts/my-app/values-preview.yaml
+          chart_set: image.tag=${{ github.sha }},baseUrl={{ pullpreview_url }}
+          proxy_tls: "{{ release_name }}-web:80"
+          dns: rev2.click
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+          HETZNER_CA_KEY: ${{ secrets.HETZNER_CA_KEY }}
+```
+
+## Helm with a repo chart on Lightsail
+
+```yaml
+name: PullPreview Lightsail Helm
+on:
+  pull_request:
+    types: [labeled, unlabeled, synchronize, closed, reopened, opened]
+
+jobs:
+  deploy_lightsail_helm:
+    runs-on: ubuntu-slim
+    if: github.event.label.name == 'pullpreview-helm' || contains(github.event.pull_request.labels.*.name, 'pullpreview-helm')
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pullpreview/action@v6
+        with:
+          label: pullpreview-helm
+          provider: lightsail
+          region: us-east-1
+          deployment_target: helm
+          chart: wordpress
+          chart_repository: https://charts.bitnami.com/bitnami
+          chart_set: service.type=ClusterIP
+          proxy_tls: "{{ release_name }}-wordpress:80"
+          instance_type: medium
+          dns: rev3.click
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+```
+
+See also:
+
+- [[Deployment Targets]]
+- [[Inputs]]
+- [[SSL HTTPS Configuration]]

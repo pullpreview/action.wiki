@@ -1,18 +1,31 @@
 ### PullPreview Wiki
 
 - [[Home]]
+
+### Getting started
+
 - [[Getting Started]]
-- [[CLI]]
+- [[Deployment Targets]]
 - [[Workflow Examples]]
 - [[Inputs]]
 - [[Outputs]]
+- [[CLI]]
+
+### Configure
+
 - [[Providers]]
-- [[Lifecycle]]
-- [[PR Comments and Job Summary]]
-- [[Seed Data]]
 - [[SSL HTTPS Configuration]]
 - [[Using a custom domain]]
 - [[Private docker registries]]
+- [[Running a script before deployment]]
+- [[Environment variables]]
+- [[Deploying multiple preview environments per pull request]]
+
+### Operate
+
+- [[Lifecycle]]
+- [[PR Comments and Job Summary]]
+- [[Seed Data]]
 - [[Recommended AWS Configuration]]
 - [[Troubleshooting]]
 - [[FAQ]]

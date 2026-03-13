@@ -1,37 +1,44 @@
-PullPreview is a GitHub Action that starts live preview environments for pull requests and branches in your own cloud account (AWS Lightsail or Hetzner).
+PullPreview is a GitHub Action for running live preview environments for pull requests in your own cloud account.
 
-Quick start:
+It supports two deployment targets:
+
+- `compose`: deploy with Docker Compose on the preview instance
+- `helm`: bootstrap k3s on the preview instance and deploy a Helm chart
+
+Both targets work with the supported providers:
+
+- `lightsail` (default)
+- `hetzner`
+
+## Start here
 
 - [[Getting Started]]
-- [[CLI]]
+- [[Deployment Targets]]
 - [[Workflow Examples]]
-- [[Inputs]] / [[Outputs]]
+- [[Inputs]]
+- [[Outputs]]
 
-Core behavior:
+## Choose a deployment target
 
+- Use [[Deployment Targets]] if you need help choosing between `compose` and `helm`.
+- Use [[SSL HTTPS Configuration]] for `proxy_tls`, which is optional for `compose` and required for `helm`.
+- Use [[CLI]] if you want to debug or run deployments outside GitHub Actions.
+
+## Configuration and operations
+
+- [[Providers]]
+- [[Environment variables]]
 - [[Lifecycle]]
 - [[PR Comments and Job Summary]]
-- [[Seed Data]]
-- [[SSL HTTPS Configuration]]
-- [[Private docker registries]]
-
-Operations:
-
-- [[Recommended AWS Configuration]]
-- [[Providers]]
-- [[Troubleshooting]]
-- [[Server instances]]
-- [[Environment variables]]
 - [[Using a custom domain]]
+- [[Private docker registries]]
 - [[Running a script before deployment]]
+- [[Seed Data]]
 - [[Deploying multiple preview environments per pull request]]
+- [[Recommended AWS Configuration]]
+- [[Troubleshooting]]
 - [[FAQ]]
 
-PullPreview is open source. A license is required for for-profit repositories ([details](https://pullpreview.com)).
-
-Breaking change note:
-
-- GitHub Deployments/Environments integration was removed in the Go runtime.
-- PullPreview PR status comments are now always enabled (`comment_pr` was removed).
+PullPreview is open source. A license is required for for-profit repositories; see [pullpreview.com](https://pullpreview.com).
 
 Next: [[Getting Started]]

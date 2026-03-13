@@ -1,18 +1,22 @@
-If you already have some process that builds and publishes your docker images, you can greatly speed up pullpreview runs by using those images from within your Docker Compose file.
+Use `registries` when your Compose deployment pulls images from private registries.
 
-You can configure pullpreview to auto-log into your private registries by using the `registries` [input](Inputs) parameter.
+This capability is available only for `deployment_target: compose`.
 
-For instance, if you want to use the [GitHub Docker Container registry](https://github.com/features/packages), you will need to pass the following registry URI:
+Example with GHCR:
 
 ```yaml
-  uses: pullpreview/action@v6
+- uses: pullpreview/action@v6
   with:
+    deployment_target: compose
     registries: docker://${{ secrets.GHCR_PAT }}@ghcr.io
 ```
 
-In the case of GitHub, the `GHCR_PAT` secret must be a Personal Access Token (with read-only access to your org packages) to authenticate against your GHCR.io registry. This documentation link can help you if you're not sure what I'm talking about: https://docs.github.com/en/packages/guides/migrating-to-github-container-registry-for-docker-images#updating-your-github-actions-workflow
+For GitHub Container Registry, the secret must be a Personal Access Token with package read access.
 
-So to sum up:
-* generate a PAT with read-only access to your packages,
-* add it as a secret in your repo where you use pullpreview,
-* add the `registries` bit in your workflow file, referencing the secret you just added (e.g. `registries: docker://${{ secrets.GHCR_PAT }}@ghcr.io`),
+In practice:
+
+- create a token with package read access
+- store it as a repository secret such as `GHCR_PAT`
+- reference it in `registries`
+
+For Helm previews, `registries` is not supported. Use public images or chart-managed pull secrets instead.

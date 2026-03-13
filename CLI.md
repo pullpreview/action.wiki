@@ -1,31 +1,16 @@
 # PullPreview CLI
 
-Use the released `pullpreview` binary to run preview commands locally, including full `up/down/list` flows for debugging and manual deployments.
+Use the `pullpreview` binary for local debugging, manual deployments, and provider validation outside GitHub Actions.
 
 ## Install
 
-Download the CLI from GitHub Releases and add it to your `PATH`:
+Download a release binary from GitHub Releases and add it to your `PATH`, or build from source.
+
+Build from source with the repo toolchain:
 
 ```bash
-REPO="pullpreview/action"
-TAG="v1.0.0" # replace with the release tag you want
-PLATFORM="linux-amd64"
-
-curl -L -o pullpreview.tar.gz \
-  "https://github.com/${REPO}/releases/download/${TAG}/pullpreview_${TAG}_$(echo "${PLATFORM}" | tr '-' '_').tar.gz"
-
-tar -xzf pullpreview.tar.gz
-chmod +x pullpreview
-sudo mv pullpreview /usr/local/bin/pullpreview
-```
-
-On Windows, download the `.zip` archive and extract `pullpreview.exe`.
-
-You can also build from source:
-
-```bash
-go run ./cmd/pullpreview --help
-go build -o pullpreview ./cmd/pullpreview
+mise exec -- go run ./cmd/pullpreview --help
+mise exec -- go build -o pullpreview ./cmd/pullpreview
 ```
 
 ## Basic commands
@@ -36,7 +21,7 @@ pullpreview up ./path/to/app --name pullpreview-local --instance-type small --re
 
 # List deployments created by PullPreview
 pullpreview list
-pullpreview list org/repo
+pullpreview list my-org/my-repo
 
 # Destroy a deployment by instance name
 pullpreview down --name pullpreview-local
@@ -48,13 +33,50 @@ Other command:
 pullpreview github-sync ./path/to/app
 ```
 
+## Deployment target flags
+
+Use `--deployment-target` to choose the runtime:
+
+- `compose` is the default
+- `helm` bootstraps k3s and deploys a Helm chart
+
+### Compose example
+
+```bash
+pullpreview up ./examples/workflow-smoke \
+  --name pullpreview-local-compose \
+  --deployment-target compose \
+  --compose-files docker-compose.yml \
+  --compose-options=--build \
+  --proxy-tls web:8080
+```
+
+### Helm example
+
+```bash
+pullpreview up ./examples/openproject \
+  --name pullpreview-local-helm \
+  --deployment-target helm \
+  --chart ./chart \
+  --chart-values values-preview.yaml \
+  --chart-set 'baseUrl={{pullpreview_url}}' \
+  --proxy-tls '{{release_name}}-web:80'
+```
+
+Helm rules:
+
+- `--chart` is required.
+- `--proxy-tls` is required.
+- `--registries` is not supported.
+- Custom `--compose-files` and `--compose-options` are not supported.
+
 ## Hetzner local usage
 
-For `provider: hetzner`, use CLI flags and `PULLPREVIEW_PROVIDER`:
+For `provider: hetzner`, set:
 
-- `PULLPREVIEW_PROVIDER=hetzner` (env)
-- `HCLOUD_TOKEN` (env)
-- `HETZNER_CA_KEY` (env, private SSH CA key)
+- `PULLPREVIEW_PROVIDER=hetzner`
+- `HCLOUD_TOKEN`
+- `HETZNER_CA_KEY`
 
 Example:
 
@@ -63,18 +85,21 @@ PULLPREVIEW_PROVIDER=hetzner \
 HETZNER_CA_KEY="$(cat ~/.ssh/hetzner_ca_key)" \
 HCLOUD_TOKEN=... \
 pullpreview up ./path/to/app \
+  --deployment-target helm \
+  --chart ./charts/my-app \
+  --proxy-tls '{{release_name}}-web:80' \
   --region nbg1 \
   --image ubuntu-24.04 \
   --instance-type cpx21
 ```
 
-You can generate a compatible CA key with:
+Generate a compatible CA key with:
 
 ```bash
 ssh-keygen -t rsa -b 3072 -m PEM -N "" -f ~/.ssh/hetzner_ca_key
 ```
 
-If you keep values in a `.env` file, source it manually before commands:
+If you keep values in a `.env` file, load them first:
 
 ```bash
 set -a
@@ -82,7 +107,9 @@ set -a
 set +a
 ```
 
-### Notes
+## Notes
 
-- `--region` and `--image` are the only region/image inputs used by the CLI and action.
-- `--instance-type` controls the instance size for both AWS and Hetzner.
+- `up` accepts a local path or a Git URL as `app_path`.
+- `list` optionally accepts `org/repo` as a positional argument.
+- `down` accepts either normalized instance names or existing `pullpreview-*` context-style names.
+- `--region`, `--image`, and `--instance-type` are the provider sizing/location knobs exposed by both the CLI and the GitHub Action.

@@ -19,7 +19,7 @@ permissions:
   pull-requests: write
 
 steps:
-  - uses: actions/checkout@v5
+  - uses: actions/checkout@v6
 
   - name: Configure AWS credentials (OIDC)
     uses: aws-actions/configure-aws-credentials@v5

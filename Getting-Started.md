@@ -1,5 +1,7 @@
 ## 1. Choose a deployment target
 
+Upgrading from v5 and relying on `always_on`? See [[Migrating from v5 to v6]] before using the workflow examples below.
+
 PullPreview supports two deployment targets:
 
 - `compose`: deploy your app with Docker Compose on the preview instance
@@ -72,12 +74,8 @@ name: PullPreview
 on:
   schedule:
     - cron: "30 */4 * * *"
-  push:
-    branches: [master]
   pull_request:
     types: [labeled, unlabeled, synchronize, closed, reopened, opened]
-
-concurrency: ${{ github.ref }}
 
 permissions:
   contents: read
@@ -85,7 +83,7 @@ permissions:
 
 jobs:
   deploy:
-    if: github.event_name == 'push' || (github.event.action != 'closed' && github.event.action != 'unlabeled' && (github.event.label.name == 'pullpreview' || contains(github.event.pull_request.labels.*.name, 'pullpreview')))
+    if: github.event_name == 'schedule' || github.event.label.name == 'pullpreview' || contains(github.event.pull_request.labels.*.name, 'pullpreview')
     runs-on: ubuntu-slim
     timeout-minutes: 30
     steps:
@@ -102,6 +100,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: us-east-1
 ```
+
+`schedule` is optional and is only used for cleanup of dangling deployments. v6 preview deploys themselves are driven by pull request events.
 
 ### Minimal `helm` workflow
 

@@ -13,7 +13,7 @@ on:
 jobs:
   deploy_env1:
     runs-on: ubuntu-latest
-    if: github.event_name == 'schedule' || github.event_name == 'push' || github.event.label.name == 'pullpreview-multi-env' || contains(github.event.pull_request.labels.*.name, 'pullpreview-multi-env')
+    if: github.event_name == 'schedule' || github.event.label.name == 'pullpreview-multi-env' || contains(github.event.pull_request.labels.*.name, 'pullpreview-multi-env')
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -31,7 +31,7 @@ jobs:
 
   deploy_env2:
     runs-on: ubuntu-latest
-    if: github.event_name == 'schedule' || github.event_name == 'push' || github.event.label.name == 'pullpreview-multi-env' || contains(github.event.pull_request.labels.*.name, 'pullpreview-multi-env')
+    if: github.event_name == 'schedule' || github.event.label.name == 'pullpreview-multi-env' || contains(github.event.pull_request.labels.*.name, 'pullpreview-multi-env')
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -49,3 +49,5 @@ jobs:
 ```
 
 Note that you can also choose to deploy another repository using this feature (e.g. an API backend accompanied by its SPA frontend).
+
+As with single-environment workflows, v6 multi-environment previews are PR-based. `schedule` is only for cleanup, and direct branch `push` events are not a replacement for the removed v5 `always_on` mode. See [[Migrating from v5 to v6]].

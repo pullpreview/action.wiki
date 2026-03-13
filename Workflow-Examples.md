@@ -7,12 +7,8 @@ name: PullPreview
 on:
   schedule:
     - cron: "30 */4 * * *"
-  push:
-    branches: [master]
   pull_request:
     types: [labeled, unlabeled, synchronize, closed, reopened, opened]
-
-concurrency: ${{ github.ref }}
 
 permissions:
   contents: read
@@ -20,7 +16,7 @@ permissions:
 
 jobs:
   deploy:
-    if: github.event_name == 'push' || (github.event.action != 'closed' && github.event.action != 'unlabeled' && (github.event.label.name == 'pullpreview' || contains(github.event.pull_request.labels.*.name, 'pullpreview')))
+    if: github.event_name == 'schedule' || github.event.label.name == 'pullpreview' || contains(github.event.pull_request.labels.*.name, 'pullpreview')
     runs-on: ubuntu-slim
     timeout-minutes: 30
     steps:
@@ -37,6 +33,8 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: us-east-1
 ```
+
+`schedule` is optional and only handles dangling deployment cleanup. For v6, create and update flows are driven by labeled pull request events, not direct branch pushes. See [[Migrating from v5 to v6]] if you previously used `always_on`.
 
 ## Hetzner Compose workflow
 

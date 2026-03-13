@@ -13,6 +13,7 @@ Both targets work with the supported providers:
 ## Start here
 
 - [[Getting Started]]
+- [[Migrating from v5 to v6]]
 - [[Deployment Targets]]
 - [[Workflow Examples]]
 - [[Inputs]]
